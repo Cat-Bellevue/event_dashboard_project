@@ -1,4 +1,4 @@
 credentials.json
 *.docx
 event_project_workspace.code-workspace
-scripts\explorations-ipynb\
+/scripts/explorations-ipynb
