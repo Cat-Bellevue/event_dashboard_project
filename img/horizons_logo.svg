@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <!-- Sky gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B1B3A;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#1A3A6E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E6FBF;stop-opacity:1" />
+    </linearGradient>
+    <!-- Sun glow -->
+    <radialGradient id="sunGlow" cx="50%" cy="100%" r="60%">
+      <stop offset="0%" style="stop-color:#FFD166;stop-opacity:0.9" />
+      <stop offset="40%" style="stop-color:#F4842A;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#2E6FBF;stop-opacity:0" />
+    </radialGradient>
+    <!-- Sun core -->
+    <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFF5C0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD166;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F4842A;stop-opacity:1" />
+    </radialGradient>
+    <!-- Clip for bottom half only -->
+    <clipPath id="bottomHalf">
+      <rect x="0" y="200" width="400" height="200" />
+    </clipPath>
+    <clipPath id="topHalf">
+      <rect x="0" y="0" width="400" height="200" />
+    </clipPath>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="200" cy="200" r="190" fill="url(#skyGrad)" />
+
+  <!-- Sun glow halo -->
+  <ellipse cx="200" cy="222" rx="180" ry="100" fill="url(#sunGlow)" opacity="0.7"/>
+
+  <!-- Horizon arcs (concentric, evenly spaced, only bottom half) -->
+  <g opacity="0.25" clip-path="url(#bottomHalf)">
+    <circle cx="200" cy="222" r="155" fill="none" stroke="#FFD166" stroke-width="1.2"/>
+    <circle cx="200" cy="222" r="125" fill="none" stroke="#FFD166" stroke-width="1.2"/>
+    <circle cx="200" cy="222" r="95" fill="none" stroke="#FFD166" stroke-width="1.2"/>
+    <circle cx="200" cy="222" r="65" fill="none" stroke="#FFD166" stroke-width="1.2"/>
+    <circle cx="200" cy="222" r="35" fill="none" stroke="#FFD166" stroke-width="1.2"/>
+  </g>
+
+  <!-- Horizon line -->
+  <line x1="22" y1="222" x2="378" y2="222" stroke="#FFD166" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Sun (sitting on horizon) -->
+  <circle cx="200" cy="222" r="36" fill="url(#sunCore)" />
+  <!-- Sun: clip to top half only so it sits on the line -->
+  <circle cx="200" cy="222" r="36" fill="url(#skyGrad)" clip-path="url(#bottomHalf)" opacity="0.85"/>
+
+  <!-- Small calendar/event dots above horizon (stars/events scattered) -->
+  <g fill="#FFD166" opacity="0.8">
+    <circle cx="80" cy="140" r="3"/>
+    <circle cx="130" cy="100" r="2"/>
+    <circle cx="175" cy="130" r="2.5"/>
+    <circle cx="230" cy="95" r="3"/>
+    <circle cx="290" cy="120" r="2"/>
+    <circle cx="320" cy="155" r="3.5"/>
+    <circle cx="355" cy="130" r="2"/>
+    <circle cx="55" cy="175" r="2"/>
+    <circle cx="105" cy="160" r="1.5"/>
+    <circle cx="345" cy="170" r="2.5"/>
+  </g>
+
+  <!-- Pin/location marker icon (subtle, top area) -->
+  <g transform="translate(186, 62)" opacity="0.9">
+    <path d="M14 0 C6.27 0 0 6.27 0 14 C0 24.5 14 38 14 38 C14 38 28 24.5 28 14 C28 6.27 21.73 0 14 0Z" fill="#F4842A"/>
+    <circle cx="14" cy="14" r="6" fill="#0B1B3A"/>
+  </g>
+
+  <!-- Outer ring decoration -->
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#FFD166" stroke-width="2" opacity="0.3"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#FFD166" stroke-width="0.5" opacity="0.15"/>
+</svg>
